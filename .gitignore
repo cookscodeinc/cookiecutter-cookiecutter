@@ -16,10 +16,6 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 # =========================================
-# text editor ignores #
-# =========================================
-.vscode/
-# =========================================
 # Python project ignores #
 # =========================================
 __pycache__/
@@ -32,13 +28,11 @@ dist/
 # =========================================
 ## Default Ignores #
 # =========================================
-
+#
 # =========================================
-# Backup Extensions #
+# text editor ignores #
 # =========================================
-*.bak
-*.old
-*.save
+.vscode/
 # =========================================
 # Emacs Tmp Extensions #
 # =========================================
@@ -46,6 +40,12 @@ dist/
 *.tmp.*
 *.rpmnew
 .#*
+# =========================================
+# Backup Extensions #
+# =========================================
+*.bak
+*.old
+*.save
 # =========================================
 # Compiled source Extensions #
 # =========================================
