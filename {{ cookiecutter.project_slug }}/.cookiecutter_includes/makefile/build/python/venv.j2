@@ -18,10 +18,12 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #}
 
-{% set settings %}
+{#
 # --------------------------------------------------
 # 🐍 Python / Virtual Environment
 # --------------------------------------------------
+#}
+{% set settings %}
 VENV_DIR := $(PROJECT_ROOT)/.venv
 {% endset %}
 
@@ -33,20 +35,15 @@ PYTHON := $(ACTIVATE) && $(PYTHON_CMD)
 {% endset %}
 
 
-{% set shell_cmd %}
+
+{#
 # --------------------------------------------------
 # 🐍 Virtual Environment Setup
 # --------------------------------------------------
+#}
+{% set shell_cmd %}
 venv:
 	$(AT)echo "🐍 Creating virtual environment..."
 	$(AT)$(CREATE_VENV)
 	$(AT)echo "✅ Virtual environment created."
-
-python-install: venv
-	$(AT)echo "📦 Installing project dependencies..."
-	$(AT)$(PIP) install --upgrade pip setuptools wheel
-	# $(AT)$(PIP) install -e $(DEPS)
-	$(AT)$(PIP) install -e $(DEV_DEPS)
-	$(AT)$(PIP) install -e $(DEV_DOCS)
-	$(AT)echo "✅ Dependencies installed."
 {% endset %}
