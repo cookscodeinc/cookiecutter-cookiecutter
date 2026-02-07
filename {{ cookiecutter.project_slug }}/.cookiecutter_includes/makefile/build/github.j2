@@ -19,6 +19,8 @@
 #}
 
 
+{% import '.cookiecutter_includes/makefile/build/vcs/__init__.j2' as vcs with context %}
+
 {% macro cmds(
 
 ) %}
@@ -34,7 +36,7 @@
 # --------------------------------------------------
 # 🐙 Github Tools (git)
 # --------------------------------------------------
-{{ shell.git.python_cmd }}
+{{ vcs.git.python_cmd }}
 {% endmacro %}
 
 
@@ -53,5 +55,5 @@
 # --------------------------------------------------
 # 🐙 Github Commands (git)
 # --------------------------------------------------
-{{ shell.git.shell_cmd }}
+{{ vcs.git.shell_cmd }}
 {% endmacro %}
