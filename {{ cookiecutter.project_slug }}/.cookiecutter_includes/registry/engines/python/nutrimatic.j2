@@ -40,10 +40,10 @@
         "command": "$(" ~ s.python_infra.python.label ~ ") -m nutrimatic",
         "description": "Automated documentation assistant for Jinja and Jekyll templates.",
         "modes": {
-            "run": {
-                "args": "",
-                "start_msg": "☕ Running Nutri-Matic documentation processor...",
-                "end_msg": "✅ Nutri-Matic complete!"
+            "readme": {
+                "args": "build readme $(JEKYLL_DIR) $(README_FILE) --tmp-dir $(README_GEN_DIR) --jekyll-cmd '$(JEKYLL) build'",
+                "start_msg": "☕ Nutri-Matic readme generator...",
+                "end_msg": "✅ Nutri-Matic documentation generation complete!"
             }
         }
     } -%}
