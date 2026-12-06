@@ -52,7 +52,7 @@ jinja2-time==0.2.0
 jsbeautifier==2.0.3
 json-lint-tools==0.1.2
 json5==0.17.3
-levenshtein==0.27.5
+levenshtein==0.27.6
 librt==0.17.0
 license-expression==30.4.4
 markdown-it-py==4.3.0
