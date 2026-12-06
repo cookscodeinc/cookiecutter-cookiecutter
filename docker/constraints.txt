@@ -91,7 +91,7 @@ pytest-cov==7.1.0
 pytest-custom-exit-code==0.3.0
 python-dateutil==4.0.0
 python-debian==1.1.1
-python-discovery==1.9.8
+python-discovery==1.9.9
 python-dotenv==1.2.4
 python-levenshtein==0.27.5
 python-magic==0.4.27
