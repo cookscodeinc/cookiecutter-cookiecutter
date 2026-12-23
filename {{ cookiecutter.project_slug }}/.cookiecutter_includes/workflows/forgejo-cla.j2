@@ -88,9 +88,13 @@ jobs:
           number = os.environ["PR_NUMBER"]
           if not re.fullmatch(r"[1-9][0-9]*", number):
               sys.exit("CLA check needs a pull request number")
-          commits = get(f"/pulls/{number}/commits?limit=100") or []
-          if not 1 <= len(commits) <= 100:
-              sys.exit("CLA verification requires a pull request with 1 to 100 commits.")
+          # Forgejo caps a page at its own maximum (50 by default), so read pages until one is empty.
+          commits, page = [], 1
+          while batch := get(f"/pulls/{number}/commits?limit=50&page={page}"):
+              commits += batch
+              page += 1
+          if not commits:
+              sys.exit("CLA verification found no commits in this pull request.")
 
           allowlist = set(SITE_ALLOWLIST)
           workflow = text(".github/workflows/cla.yml", os.environ["BASE_REF"])

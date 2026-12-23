@@ -8,10 +8,12 @@ import base64
 import json
 import os
 import subprocess
+import sys
 import threading
 from collections.abc import Iterator
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qsl
 
 import pytest
 import yaml
@@ -20,6 +22,7 @@ from starter_fixture import bake_generator, bake_starter
 
 CHECK = ".forgejo/workflows/cla.yml"
 ALLOWLIST = ".github/workflows/cla.yml"
+PAGE_MAXIMUM = 50
 SITE = json.dumps(
     {
         "local": {"local-agent": "site-bot"},
@@ -58,7 +61,11 @@ def forgejo(baked: Path) -> Iterator[ThreadingHTTPServer]:
             path, _, query = self.path.partition("?")
             body: object = None
             if path == "/api/v1/repos/example/project/pulls/7/commits":
-                body = server.commits  # type: ignore[attr-defined]
+                # Like Forgejo: a page holds at most the server's own maximum.
+                asked = {key: int(value) for key, value in parse_qsl(query)}
+                size = min(asked.get("limit", 30), PAGE_MAXIMUM)
+                first = (asked.get("page", 1) - 1) * size
+                body = server.commits[first : first + size]  # type: ignore[attr-defined]
             elif path.endswith(f"/contents/{ALLOWLIST}") and query == "ref=main":
                 body = (baked / ALLOWLIST).read_text()
             elif path.endswith("/contents/cla/v2/signatures.json"):
@@ -147,6 +154,26 @@ def test_signed_author(baked: Path, forgejo: ThreadingHTTPServer) -> None:
         {"signedContributors": [{"name": "contributor"}]}
     )
     assert run_check(baked, forgejo).returncode == 0
+
+
+def test_every_page_of_commits_is_checked(
+    baked: Path, forgejo: ThreadingHTTPServer, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An uncovered author is found on any page, and a pull request needs a commit."""
+    for size in (50, 20):
+        monkeypatch.setattr(sys.modules[__name__], "PAGE_MAXIMUM", size)
+        forgejo.commits = [commit(owner(baked))] * 130  # type: ignore[attr-defined]
+        result = run_check(baked, forgejo)
+        assert result.returncode == 0, result.stdout
+        assert "130 commit(s)" in result.stdout
+        forgejo.commits.append(commit("stranger"))  # type: ignore[attr-defined]
+        result = run_check(baked, forgejo)
+        assert result.returncode == 1
+        assert "-> stranger" in result.stdout
+    forgejo.commits = []  # type: ignore[attr-defined]
+    result = run_check(baked, forgejo)
+    assert result.returncode == 1
+    assert "found no commits" in result.stderr
 
 
 def test_site_settings_add_to_the_repository_allowlist(
