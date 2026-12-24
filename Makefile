@@ -433,6 +433,7 @@ jekyll-serve: docs
 readme:
 	$(AT)$(NUTRIMATIC) build readme $(JEKYLL_DIR) $(README_FILE) \
 		--tmp-dir $(README_GEN_DIR) --jekyll-cmd '$(JEKYLL_BUILD)'
+	$(AT)sed -i 's|^  Edit .*/docs/jekyll/README[.]md instead[.]|  Edit docs/jekyll/README.md instead.|' "$(README_FILE)"
 
 # Note: Run as part of pre-commit.  No manual run needed.
 build-docs: jekyll readme
