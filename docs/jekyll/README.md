@@ -1,6 +1,6 @@
 # {{ site.title }}
 
-[![License](https://img.shields.io/github/license/{{ site.github_username }}{{ site.baseurl }})](LICENSE.md)
+[![License](https://img.shields.io/github/license/{{ site.repository }})](LICENSE.md)
 
 **Author:** {{ site.author }}  
 **Version:** {{ site.version }}  
@@ -12,7 +12,7 @@
 **Utilizes:**  
 The **{{ site.title }}** depends on the following repositories for its documentation and sub-features.  
 * [Github docs](https://github.com/cookscodeinc/github-docs-cookiecutter) cookiecutter template generation.
-* [Nutri-Matic](https://github.com/jcook3701/nutri-matic) cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.
+* [Nutri-Matic](https://github.com/cookscodeinc/nutri-matic) cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.
 <!-- * [Sphinx docs](https://github.com/cookscodeinc/sphinx-cookiecutter) template generation. -->
 
 **Maintains:**  
@@ -21,7 +21,7 @@ The **{{ site.title }}** is used to maintain the build and ci/cd structure for t
 * [sphinx-cookiecutter](https://github.com/cookscodeinc/sphinx-cookiecutter) sphinx cookiecutter template generation.
 * [ansible-galaxy-cookiecutter](https://github.com/cookscodeinc/ansible-galaxy-cookiecutter) Ansible Galaxy cookiecutter template + integration with Github docs cookiecutter template generation.
 * [python3-cookiecutter](https://github.com/cookscodeinc/python3-cookiecutter) Python3 cookiecutter template project + Github docs cookiecutter template generation + Sphinx docs cookiecutter template generation.
-<!-- * [typescript-cookiecutter](https://github.com/jcook3701/typescript-cookiecutter) Typescript cookiecutter template project + Github docs cookiecutter template generation.  -->
+<!-- * [typescript-cookiecutter](https://github.com/cookscodeinc/typescript-cookiecutter) Typescript cookiecutter template project + Github docs cookiecutter template generation.  -->
 
 ***
 
@@ -40,7 +40,7 @@ The **{{ site.title }}** is used to maintain the build and ci/cd structure for t
 ## Usage Examples
 
 **Example 1:** Pull from main branch.  
-**Note:** [Nutri-Matic](https://github.com/jcook3701/nutri-matic) is needed in active python environment.  
+**Note:** [Nutri-Matic](https://github.com/cookscodeinc/nutri-matic) is needed in active python environment.  
 
 ```shell
 $ cookiecutter git@github.com:cookscodeinc/cookiecutter-cookiecutter.git \

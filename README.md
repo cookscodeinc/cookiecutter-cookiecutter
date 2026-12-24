@@ -1,11 +1,11 @@
 <!--
   Auto-generated file. Do not edit directly.
-  Edit /home/user/projects/cookscodeinc/cookiecutter-cookiecutter/docs/jekyll/README.md instead.
+  Edit docs/jekyll/README.md instead.
   Run ```make readme``` to regenerate this file
 -->
 <h1 id="cookiecutter-cookiecutter">cookiecutter-cookiecutter</h1>
 
-<p><a href="LICENSE.md"><img src="https://img.shields.io/github/license/jcook3701/cookiecutter-cookiecutter" alt="License" /></a></p>
+<p><a href="LICENSE.md"><img src="https://img.shields.io/github/license/cookscodeinc/cookiecutter-cookiecutter" alt="License" /></a></p>
 
 <p><strong>Author:</strong> Jared W. Cook<br />
 <strong>Version:</strong> 0.1.0</p>
@@ -18,7 +18,7 @@
 The <strong>cookiecutter-cookiecutter</strong> depends on the following repositories for its documentation and sub-features.</p>
 <ul>
   <li><a href="https://github.com/cookscodeinc/github-docs-cookiecutter">Github docs</a> cookiecutter template generation.</li>
-  <li><a href="https://github.com/jcook3701/nutri-matic">Nutri-Matic</a> cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.
+  <li><a href="https://github.com/cookscodeinc/nutri-matic">Nutri-Matic</a> cookiecutter utilities for streamlining development and utilization of Cookiecutter templates.
 <!-- * [Sphinx docs](https://github.com/cookscodeinc/sphinx-cookiecutter) template generation. --></li>
 </ul>
 
@@ -29,7 +29,7 @@ The <strong>cookiecutter-cookiecutter</strong> is used to maintain the build and
   <li><a href="https://github.com/cookscodeinc/sphinx-cookiecutter">sphinx-cookiecutter</a> sphinx cookiecutter template generation.</li>
   <li><a href="https://github.com/cookscodeinc/ansible-galaxy-cookiecutter">ansible-galaxy-cookiecutter</a> Ansible Galaxy cookiecutter template + integration with Github docs cookiecutter template generation.</li>
   <li><a href="https://github.com/cookscodeinc/python3-cookiecutter">python3-cookiecutter</a> Python3 cookiecutter template project + Github docs cookiecutter template generation + Sphinx docs cookiecutter template generation.
-<!-- * [typescript-cookiecutter](https://github.com/jcook3701/typescript-cookiecutter) Typescript cookiecutter template project + Github docs cookiecutter template generation.  --></li>
+<!-- * [typescript-cookiecutter](https://github.com/cookscodeinc/typescript-cookiecutter) Typescript cookiecutter template project + Github docs cookiecutter template generation.  --></li>
 </ul>
 
 <hr />
@@ -51,7 +51,7 @@ The <strong>cookiecutter-cookiecutter</strong> is used to maintain the build and
 <h2 id="usage-examples">Usage Examples</h2>
 
 <p><strong>Example 1:</strong> Pull from main branch.<br />
-<strong>Note:</strong> <a href="https://github.com/jcook3701/nutri-matic">Nutri-Matic</a> is needed in active python environment.</p>
+<strong>Note:</strong> <a href="https://github.com/cookscodeinc/nutri-matic">Nutri-Matic</a> is needed in active python environment.</p>
 
 <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>cookiecutter git@github.com:cookscodeinc/cookiecutter-cookiecutter.git <span class="se">\</span>
     <span class="nt">--no-input</span> <span class="se">\</span>
