@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from cookiecutter.environment import StrictEnvironment
 from cookiecutter.main import cookiecutter
 
 from starter_fixture import NO_SETUP
@@ -35,6 +36,8 @@ CUSTOMER = {
     "github_username": "robin-example",
     "github_org": "customer-org",
 }
+# Where a project finds this template when it was made from a copy on a disk.
+ADDRESS = "https://github.com/cookscodeinc/cookiecutter-cookiecutter.git"
 CONTACTS = (".github/SECURITY.md", ".github/CONTRIBUTING.md")
 # Everything a project is made from.
 HANDED_ON = (
@@ -127,6 +130,41 @@ def test_records_hold_no_folder_of_a_machine() -> None:
             assert not [
                 key for key, value in answers.items() if str(value).startswith("/")
             ]
+
+
+def test_a_project_records_no_folder(tmp_path: Path) -> None:
+    """The record says where the template lives, not where on a computer the project was made."""
+    project = bake(ROOT, tmp_path, {**CUSTOMER})
+    text = (project / RECORDS[0]).read_text()
+    answers = json.loads(text)
+    assert str(tmp_path) not in text and str(ROOT) not in text
+    assert not {"_output_dir", "_repo_dir"} & set(answers)
+    assert answers["_template"] == ADDRESS
+    assert answers["author"] == CUSTOMER["author"]
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "https://git.example.com/fork.git",
+        "git@git.example.com:me/fork.git",
+        "gh:me/fork",
+    ],
+)
+def test_a_typed_in_address_is_recorded_as_it_is(source: str) -> None:
+    """project-upgrade goes back to the template the project was made from."""
+    record = "{{ cookiecutter.project_slug }}/" + RECORDS[0]
+    answers = {
+        "_template": source,
+        "_output_dir": "/home/example/out",
+        "_repo_dir": "/home/example/template",
+        "project_name": "demo",
+    }
+    env = StrictEnvironment(
+        context={"cookiecutter": {"_extensions": ["jinja2.ext.do"]}}
+    )
+    made = env.from_string((ROOT / record).read_text()).render(cookiecutter=answers)
+    assert json.loads(made) == {"_template": source, "project_name": "demo"}
 
 
 def test_the_check_finds_the_owner() -> None:
