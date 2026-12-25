@@ -122,19 +122,34 @@ def test_nothing_handed_on_names_the_owner() -> None:
     assert leaks(*(ROOT / name for name in HANDED_ON)) == []
 
 
+def folders_in(record: Path) -> str:
+    """What to do about folders of a computer in a record; empty when there are none."""
+    answers = json.loads(record.read_text())
+    keys = [key for key, value in answers.items() if str(value).startswith("/")]
+    if not keys:
+        return ""
+    return (
+        f"{record} holds folders of the computer this was made on: {', '.join(keys)}. "
+        "Take _output_dir and _repo_dir out: nothing reads them, and they would be "
+        "published with the repository. In _template write the template's address, "
+        "because make project-upgrade reads it. An update from an older template "
+        "writes the two folders again."
+    )
+
+
 def test_records_hold_no_folder_of_a_machine() -> None:
     """The recorded answers do not say where on somebody's computer the repository was made."""
     for name in RECORDS:
         if (ROOT / name).exists():
-            answers = json.loads((ROOT / name).read_text())
-            assert not [
-                key for key, value in answers.items() if str(value).startswith("/")
-            ]
+            found = folders_in(ROOT / name)
+            assert not found, found
 
 
 def test_a_project_records_no_folder(tmp_path: Path) -> None:
     """The record says where the template lives, not where on a computer the project was made."""
     project = bake(ROOT, tmp_path, {**CUSTOMER})
+    found = folders_in(project / RECORDS[0])
+    assert not found, found
     text = (project / RECORDS[0]).read_text()
     answers = json.loads(text)
     assert str(tmp_path) not in text and str(ROOT) not in text
