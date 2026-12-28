@@ -28,7 +28,8 @@ The <strong>cookiecutter-cookiecutter</strong> is used to maintain the build and
   <li><a href="https://github.com/cookscodeinc/github-docs-cookiecutter">github-docs-cookiecutter</a> Github docs cookiecutter template generation.</li>
   <li><a href="https://github.com/cookscodeinc/sphinx-cookiecutter">sphinx-cookiecutter</a> sphinx cookiecutter template generation.</li>
   <li><a href="https://github.com/cookscodeinc/ansible-galaxy-cookiecutter">ansible-galaxy-cookiecutter</a> Ansible Galaxy cookiecutter template + integration with Github docs cookiecutter template generation.</li>
-  <li><a href="https://github.com/cookscodeinc/python3-cookiecutter">python3-cookiecutter</a> Python3 cookiecutter template project + Github docs cookiecutter template generation + Sphinx docs cookiecutter template generation.</li>
+  <li><a href="https://github.com/cookscodeinc/python3-cookiecutter">python3-cookiecutter</a> Python3 cookiecutter template project + Github docs cookiecutter template generation + Sphinx docs cookiecutter template generation.
+<!-- * [typescript-cookiecutter](https://github.com/cookscodeinc/typescript-cookiecutter) Typescript cookiecutter template project + Github docs cookiecutter template generation.  --></li>
 </ul>
 
 <hr />
