@@ -85,3 +85,5 @@ dist/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+/vendor/
