@@ -3,3 +3,5 @@
 {{- gitignore_macros.gitignore.create(
     cookiecutter.template_type
 ) -}}
+
+/vendor/

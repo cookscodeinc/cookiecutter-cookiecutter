@@ -40,6 +40,14 @@ def test_bake_with_defaults(cookies: Cookies) -> None:
     generated = json.loads((result.project_path / "cspell.json").read_text())
     assert generated["import"] == shared["import"]
     assert "words" not in generated
+    assert (result.project_path / ".gitmodules").read_text() == (
+        root / ".gitmodules"
+    ).read_text()
+    assert "\n/vendor/\n" in (result.project_path / ".gitignore").read_text()
+    assert (
+        "id: newest-spelling-dictionary"
+        in (result.project_path / ".pre-commit-config.yaml").read_text()
+    )
 
 
 def test_bake_with_custom_name(cookies: Cookies) -> None:
