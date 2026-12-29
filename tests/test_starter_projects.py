@@ -274,6 +274,41 @@ def test_readme_names_the_licence(
     assert offer not in (other / "README.md").read_text()
 
 
+def test_support_and_source_header_follow_the_licence(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A commercial project is not called open source; an AGPL project reads as before."""
+    monkeypatch.setenv("CI", "true")
+    spdx = "LicenseRef-CooksCodeInc-Source-Code-Commercial"
+    supports = {
+        "": "8643a48b27f5863efcd8e5bd7e624a7c31fc7e44890ef8d35f63241d216ff271",
+        "example-coffee": "14ddeab3bc3a32da82b58d9c59bcdbd9a05fa48152f062cb4c1297d2c0ad3c99",
+    }
+    for number, (coffee, digest) in enumerate(supports.items()):
+        commercial = bake_generator(
+            tmp_path / f"commercial-{number}",
+            license=spdx,
+            buymeacoffee_username=coffee,
+        )
+        support = (commercial / ".github/SUPPORT.md").read_text()
+        assert "This project is maintained by Cook's Code, Inc. We try" in support
+        assert "open-source" not in support
+        source = (commercial / "cookiecutter_template_source/__init__.py").read_text()
+        assert f"# SPDX-License-Identifier: {spdx}\n" in source
+        assert "AGPL" not in source and "Affero" not in source
+        compile(source, "__init__.py", "exec")
+        agpl = bake_generator(
+            tmp_path / f"agpl-{number}",
+            license="AGPL-3.0-or-later",
+            buymeacoffee_username=coffee,
+        )
+        support = (agpl / ".github/SUPPORT.md").read_bytes()
+        assert hashlib.sha256(support).hexdigest() == digest
+        source = (agpl / "cookiecutter_template_source/__init__.py").read_text()
+        assert "# SPDX-License-Identifier: AGPL-3.0-or-later\n" in source
+
+
 def test_dco_remains_separate(
     starter_generator: Path,
     tmp_path: Path,

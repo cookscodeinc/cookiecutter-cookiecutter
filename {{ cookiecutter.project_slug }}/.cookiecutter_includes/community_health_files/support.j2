@@ -38,12 +38,12 @@ If you have found a bug, please:
 Please **do not** report security vulnerabilities via public issues. Instead, follow our [Security Policy]({{ cookiecutter.repo_url }}/blob/{{ cookiecutter._default_branch }}/.github/SECURITY.md) to report them privately.
 
 ## ⏳ Response Times
-This is an open-source project maintained by volunteers. We try to respond within **48-72 hours**, but please be patient as we balance this with other commitments.
+{% if cookiecutter.license == 'LicenseRef-CooksCodeInc-Source-Code-Commercial' %}This project is maintained by Cook's Code, Inc.{% else %}This is an open-source project maintained by volunteers.{% endif %} We try to respond within **48-72 hours**, but please be patient as we balance this with other commitments.
 {% if cookiecutter.buymeacoffee_username %}
 
 ## 🌱 Funding and Sponsorship
 
-{{ cookiecutter.project_name }} is an open-source project maintained by volunteers. Your financial support helps sustain the project by covering:
+{% if cookiecutter.license == 'LicenseRef-CooksCodeInc-Source-Code-Commercial' %}This project is maintained by Cook's Code, Inc.{% else %}{{ cookiecutter.project_name }} is an open-source project maintained by volunteers.{% endif %} Your financial support helps sustain the project by covering:
 
 * **Infrastructure costs:** Domain names, hosting, and CI/CD services.
 * **Time:** Allowing maintainers to dedicate more time to bug fixes and new features.
