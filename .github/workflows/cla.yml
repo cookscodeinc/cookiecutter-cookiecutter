@@ -62,7 +62,7 @@ jobs:
           set -euo pipefail
           actual=$(gh api --method GET "repos/$GITHUB_REPOSITORY/contents/cla/v2/agreement.md" \
             -f ref="$AGREEMENT_BRANCH" --jq .sha)
-          if [[ "$actual" != "8395fcf4e51f0faed4e196f1ecda70d6e0594a93" ]]; then
+          if [[ "$actual" != "08cfeb5c308017ecf28d6bc6c4af198fd475dde2" ]]; then
             echo "CLA V2 agreement is not the reviewed version." >&2
             exit 1
           fi

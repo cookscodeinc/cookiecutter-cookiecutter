@@ -37,6 +37,7 @@ def test_agreement_matches_workflow() -> None:
     assert PHRASE in document
     assert PHRASE in (ROOT / ".github/CONTRIBUTING.md").read_text()
     answers = json.loads((ROOT / "docs/cookiecutter_input.json").read_text())
+    assert f"an agreement with {answers['company']}," in document
     assert set(steps[-1]["with"]["allowlist"].split(",")) == {
         answers["github_username"],
         "cookscodeinc-bot",
