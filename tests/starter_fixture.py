@@ -55,14 +55,18 @@ NO_SETUP = {
 }
 
 
-def bake_generator(output: Path) -> Path:
+def bake_generator(output: Path, **overrides: Any) -> Path:
     """Generate the generic child template without installing or initializing Git."""
     return Path(
         cookiecutter(
             str(Path(__file__).resolve().parents[1]),
             no_input=True,
             output_dir=str(output),
-            extra_context={**NO_SETUP, "project_name": "starter-generator"},
+            extra_context={
+                **NO_SETUP,
+                "project_name": "starter-generator",
+                **overrides,
+            },
         )
     )
 
