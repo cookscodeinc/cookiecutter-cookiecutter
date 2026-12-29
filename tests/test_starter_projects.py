@@ -201,6 +201,79 @@ def test_generated_cla_policy(
     assert "cookscodeinc-bot" in allowlist.split(",")
 
 
+def test_commercial_licence_choice(
+    starter_generator: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The commercial choice writes the approved licence text and no AGPL notice."""
+    monkeypatch.setenv("CI", "true")
+    spdx = "LicenseRef-CooksCodeInc-Source-Code-Commercial"
+    project = bake_starter(starter_generator, tmp_path, "python", license=spdx)
+    licence = project / "LICENSE.md"
+    assert hashlib.sha256(licence.read_bytes()).hexdigest() == (
+        "7b74c9cd5329061db7e424451d3a73b8e86937c1171ec80ad79c5595a65dfbe8"
+    )
+    assert f"SPDX-License-Identifier: {spdx}\n" in (project / "Makefile").read_text()
+    assert_cla_policy(project)
+    assert (
+        "The project is licensed under the Cook's Code, Inc. "
+        "Source Code Commercial Licence."
+    ) in (project / "cla/v2/agreement.md").read_text()
+    for path in project.rglob("*"):
+        if path.is_file() and path != licence:
+            data = path.read_bytes()
+            assert b"AGPL" not in data and b"Affero" not in data, path
+
+
+def test_readme_names_the_licence(
+    starter_generator: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """For every choice the README and LICENSE.md name the same licence."""
+    monkeypatch.setenv("CI", "true")
+    titles = {
+        "AGPL-3.0-or-later": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "AGPL-3.0-only": "GNU AFFERO GENERAL PUBLIC LICENSE",
+        "GPL-3.0-or-later": "GNU GENERAL PUBLIC LICENSE",
+        "GPL-3.0-only": "GNU GENERAL PUBLIC LICENSE",
+        "Apache-2.0": "Apache License",
+        "BSD-3-Clause": "BSD 3-Clause License",
+        "BSD-2-Clause": "BSD 2-Clause License",
+        "0BSD": "BSD Zero Clause License",
+        "MIT": "MIT License",
+        "Unlicense": "This is free and unencumbered software",
+        "LicenseRef-CooksCodeInc-Source-Code-Commercial": (
+            "Cook's Code, Inc. Source Code Commercial Licence"
+        ),
+    }
+    questions = json.loads((starter_generator / "cookiecutter.json").read_text())
+    assert questions["license"] == list(titles)
+    offer = "also available under a commercial licence from Cook's Code, Inc.: "
+    for number, (spdx, title) in enumerate(titles.items()):
+        project = bake_starter(
+            starter_generator,
+            tmp_path / str(number),
+            "python",
+            license=spdx,
+            company="Cook's Code, Inc.",
+            email="contact@example.invalid",
+        )
+        assert title in (project / "LICENSE.md").read_text()[:200], spdx
+        readme = (project / "README.md").read_text()
+        named = title if spdx.startswith("LicenseRef-") else f"{spdx} License"
+        assert f"licensed under the **{named}**" in readme
+        assert "](LICENSE.md)" in readme
+        assert readme.endswith(f"\nSPDX-License-Identifier: {spdx}\n")
+        assert (f"{offer}contact@example.invalid." in readme) == (
+            spdx == "AGPL-3.0-or-later"
+        )
+    # Another maker's project offers nothing in the company's name.
+    other = bake_starter(starter_generator, tmp_path / "other", "python")
+    assert offer not in (other / "README.md").read_text()
+
+
 def test_dco_remains_separate(
     starter_generator: Path,
     tmp_path: Path,
