@@ -52,13 +52,13 @@ are contributing on behalf of an employer or other legal entity and are
 unsure about your authority, contact the maintainers before signing.
 
 The Project records electronic acceptance by GitHub account. See the
-[CLA Privacy Policy](https://jcook3701.github.io/cookiecutter-cookiecutter/manual/developer-resources/cla-privacy-policy)
+[CLA Privacy Policy](https://github.com/cookscodeinc/cookiecutter-cookiecutter/blob/main/cla/v2/privacy.md)
 for details of the public signature record.
 
-The [previous V1.0 agreement](https://github.com/jcook3701/cookiecutter-cookiecutter/blob/adfdffded1d78f6bb4aa939d6d79b23c2074f48e/docs/jekyll/_manual/developer-resources/cla.md)
-remains in repository history. Acceptance of V1.0 does not constitute
-acceptance of V2.0. Existing contributions and previously granted rights
-are not retroactively reassigned by this revision.
+Earlier agreements and signature records remain in repository history where
+applicable. Acceptance of V1.0 does not constitute acceptance of V2.0.
+Existing contributions and previously granted rights are not retroactively
+reassigned by this revision.
 
 The project remains licensed under AGPL-3.0-or-later. This agreement
 does not itself change the license of the existing project.
