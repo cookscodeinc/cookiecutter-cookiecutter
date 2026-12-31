@@ -1,0 +1,182 @@
+{
+  "project_name": "cookiecutter-cookiecutter",
+  "project_slug": "{{ cookiecutter.project_name | slugify }}",
+  "company": null,
+  "author": "Example Author",
+  "email": "author@example.com",
+  "version": "0.1.0",
+  "timezone": [
+    "America/Los_Angeles"
+  ],
+  "license": [
+    "AGPL-3.0-or-later",
+    "AGPL-3.0-only",
+    "GPL-3.0-or-later",
+    "GPL-3.0-only",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "BSD-2-Clause",
+    "0BSD",
+    "MIT",
+    "Unlicense",
+    "LicenseRef-CooksCodeInc-Source-Code-Commercial"
+  ],
+  "contribution_model": [
+    "CLA",
+    "DCO"
+  ],
+  "changelog": [
+    "none",
+    "git-cliff",
+    "antsibull"
+  ],
+  "publication_year": "2025",
+  "current_year": "{% now 'local', '%Y' %}",
+  "__year_range": "{% if cookiecutter.publication_year == cookiecutter.current_year %}{{ cookiecutter.current_year }}{% else %}{{ cookiecutter.publication_year }}-{{ cookiecutter.current_year }}{% endif %}",
+  "copyright": "Copyright (c) {{ cookiecutter.__year_range }}, {{ cookiecutter.author }}",
+  "description": "Description of cookiecutter template project.",
+  "add_github_docs": true,
+  "add_sphinx_docs": false,
+  "add_community_health_files": true,
+  "python_version": [
+    "3.11",
+    "3.10"
+  ],
+  "__python": {
+    "project_name": "{{ cookiecutter.project_slug }}",
+    "target_version": "py{{ cookiecutter.python_version|replace('.', '') }}",
+    "keywords": [
+      "python3",
+      "cookiecutter",
+      "template",
+      "automation"
+    ],
+    "ansible": false,
+    "bandit": true,
+    "black": true,
+    "build": false,
+    "bump_my_version": true,
+    "codespell": true,
+    "cookiecutter": true,
+    "cookiecutter_project_upgrader": true,
+    "deptry": true,
+    "djlint": true,
+    "jinja2_cli": false,
+    "mypy": true,
+    "nameisok": true,
+    "nutrimatic": true,
+    "pip_audit": true,
+    "pipdeptree": true,
+    "pre_commit": true,
+    "pytest": true,
+    "ruff": true,
+    "sphinx": "{{ cookiecutter.add_sphinx_docs }}",
+    "tomllint": true,
+    "tox": false,
+    "twine": false,
+    "yamllint": true
+  },
+  "__gcc": {
+    "cmake": false,
+    "cppcheck": false,
+    "clang_format": false,
+    "ctest": false,
+    "gdb": false,
+    "cpack": false
+  },
+  "__ruby": {
+    "bundler": false,
+    "rake": false,
+    "rspec": false,
+    "rubocop": false
+  },
+  "__rust": {
+    "built_in": false,
+    "git_cliff": true
+  },
+  "__typescript": {
+    "built_in": false,
+    "eslint": false,
+    "npm": false,
+    "prettier": false,
+    "storybook": false,
+    "tsc": false,
+    "typedoc": false,
+    "vitest": false
+  },
+  "__ansible": {
+    "galaxy": false,
+    "lint": false,
+    "molecule": false
+  },
+  "_ros2": {
+    "ament_lint_common": false,
+    "bloom": false,
+    "colcon": false,
+    "rosdep": false
+  },
+  "__tools": {
+    "github": true,
+    "git": true,
+    "docker": false,
+    "podman": false
+  },
+  "ga_tracking": "",
+  "github_org": null,
+  "github_username": "example-owner",
+  "github_io": "https://{{ cookiecutter.github_org or cookiecutter.github_username }}.github.io/{{ cookiecutter.project_slug }}",
+  "twitter_username": "",
+  "linkedin_usercode": "",
+  "buymeacoffee_username": "",
+  "repo_url": "https://github.com/{{ cookiecutter.github_org or cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
+  "theme": [
+    "just-the-docs/just-the-docs@v0.12.0",
+    "just-the-docs/just-the-docs@v0.11.0",
+    "pmarsceill/just-the-docs",
+    "carlosperate/jekyll-theme-rtd"
+  ],
+  "template_type": [
+    "ansible",
+    "c/c++",
+    "cookiecutter",
+    "documentation",
+    "python",
+    "ros2",
+    "ruby",
+    "rust",
+    "typescript"
+  ],
+  "__meta": {
+    "is_python": "{{ 'python' in cookiecutter.template_type }}",
+    "is_ansible": "{{ 'ansible' in cookiecutter.template_type }}",
+    "is_cookiecutter": "{{'cookiecutter' in cookiecutter.template_type }}",
+    "needs_pypi": "{{ 'python' in cookiecutter.template_type and cookiecutter.license != 'none' }}"
+  },
+  "_hooks": {
+    "post_gen_make_cmds": {
+      "venv-create": true,
+      "pip-install": true,
+      "git-init": false,
+      "pre-commit-init": false,
+      "changelog": false,
+      "build-docs": false
+    }
+  },
+  "_default_branch": "main",
+  "_is_sub_template": false,
+  "_copy_without_render": [
+    "{{ '{{' }} cookiecutter.project_slug {{ '}}' }}/*",
+    ".cookiecutter_includes/*",
+    ".cookiecutter_includes/**/*"
+  ],
+  "_extensions": [
+    "jinja2.ext.do",
+    "jinja2.ext.loopcontrols",
+    "jinja2_time.TimeExtension",
+    "jinja2.ext.debug"
+  ],
+  "_jinja2_env_vars": {
+    "lstrip_blocks": true,
+    "trim_blocks": true
+  }
+}

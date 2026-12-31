@@ -1,0 +1,7 @@
+{% import '.cookiecutter_includes/gitignore/__init__.j2' as gitignore_macros with context %}
+
+{{- gitignore_macros.gitignore.create(
+    cookiecutter.template_type
+) -}}
+
+/vendor/

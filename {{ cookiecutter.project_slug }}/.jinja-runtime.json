@@ -1,0 +1,14 @@
+{
+    "templates": {
+        "search_paths": [
+            ".",
+            "./.cookiecutter_includes",
+            "{% raw %}./{{ cookiecutter.project_slug }}{% endraw %}"
+        ],
+        "base_dir": "."
+    },
+    "_jinja2_env_vars": {
+        "lstrip_blocks": true,
+        "trim_blocks": true
+    }
+}

@@ -1,0 +1,15 @@
+{% import '.cookiecutter_includes/pyproject/__init__.j2' as pyproject_macros with context %}
+
+{{- pyproject_macros.pyproject.create(
+  project_name=cookiecutter.project_name,
+  version=cookiecutter.version,
+  description=cookiecutter.description,
+  author=cookiecutter.author,
+  email=cookiecutter.email,
+  license=cookiecutter.license,
+  copyright=cookiecutter.copyright,
+  python_version=cookiecutter.python_version,
+  github_io_url=cookiecutter.github_io,
+  repo_url=cookiecutter.repo_url,
+  python_config=cookiecutter.__python
+) -}}

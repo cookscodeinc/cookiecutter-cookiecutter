@@ -1,0 +1,4 @@
+{%- from '.cookiecutter_includes/registry/_config.j2' import ns with context -%}
+{% import '.cookiecutter_includes/makefile/__init__.j2' as makefile_macros with context %}
+
+{{- makefile_macros.makefile.create(ns) -}}
